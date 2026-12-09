@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Trustify</string>
+    <string name="tile_panic_label">Panic Mode</string>
+    <string name="shortcut_decoy_short">Decoy Mode</string>
+    <string name="shortcut_decoy_long">Launch Decoy Phone</string>
+    <string name="shortcut_dead_short">Fake Off</string>
+    <string name="shortcut_dead_long">Fake Dead Screen</string>
+    <string name="shortcut_lock_short">Lockscreen</string>
+    <string name="shortcut_lock_long">Open Unified Lockscreen</string>
+</resources>

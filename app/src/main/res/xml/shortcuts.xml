@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="decoy_mode"
+        android:enabled="true"
+        android:icon="@drawable/ic_panic_tile"
+        android:shortcutShortLabel="@string/shortcut_decoy_short"
+        android:shortcutLongLabel="@string/shortcut_decoy_long">
+        <intent
+            android:action="com.trustify.app.ACTION_DECOY_MODE"
+            android:targetPackage="com.trustify.app"
+            android:targetClass="com.trustify.app.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="fake_dead"
+        android:enabled="true"
+        android:icon="@drawable/ic_panic_tile"
+        android:shortcutShortLabel="@string/shortcut_dead_short"
+        android:shortcutLongLabel="@string/shortcut_dead_long">
+        <intent
+            android:action="com.trustify.app.ACTION_FAKE_DEAD"
+            android:targetPackage="com.trustify.app"
+            android:targetClass="com.trustify.app.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="lockscreen"
+        android:enabled="true"
+        android:icon="@drawable/ic_panic_tile"
+        android:shortcutShortLabel="@string/shortcut_lock_short"
+        android:shortcutLongLabel="@string/shortcut_lock_long">
+        <intent
+            android:action="com.trustify.app.ACTION_LOCKSCREEN"
+            android:targetPackage="com.trustify.app"
+            android:targetClass="com.trustify.app.MainActivity" />
+    </shortcut>
+</shortcuts>
