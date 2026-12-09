@@ -68,9 +68,10 @@ jobs:
 
       - name: Verify APK Signing Certificates
         run: |
+          APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)
           for apk in app/build/outputs/apk/*/*.apk; do
             echo "Verifying $apk"
-            keytool -printcert -jarfile "$apk" | grep -E "Owner:|SHA256:"
+            "$APKSIGNER" verify --print-certs "$apk"
           done
 
       - name: Upload Debug APK
