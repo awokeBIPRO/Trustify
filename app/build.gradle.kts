@@ -19,7 +19,7 @@ android {
     }
 
     signingConfigs {
-        create("release") {
+        create("keystore") {
             val keystoreFile = System.getenv("KEYSTORE_FILE")
             if (!keystoreFile.isNullOrBlank()) {
                 storeFile = file(keystoreFile)
@@ -31,21 +31,24 @@ android {
     }
 
     buildTypes {
+        val hasCustomKeystore = !System.getenv("KEYSTORE_FILE").isNullOrBlank()
+        val activeSigningConfig = if (hasCustomKeystore) {
+            signingConfigs.getByName("keystore")
+        } else {
+            signingConfigs.getByName("debug")
+        }
+
         release {
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            val keystoreFile = System.getenv("KEYSTORE_FILE")
-            signingConfig = if (!keystoreFile.isNullOrBlank()) {
-                signingConfigs.getByName("release")
-            } else {
-                signingConfigs.getByName("debug")
-            }
+            signingConfig = activeSigningConfig
         }
         debug {
             versionNameSuffix = "-debug"
+            signingConfig = activeSigningConfig
         }
     }
 
